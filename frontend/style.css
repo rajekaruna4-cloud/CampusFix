@@ -1,0 +1,285 @@
+
+/* =================================
+   CAMPUSFIX - MAIN STYLESHEET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7656d8;
+    --primary-dark: #5638b5;
+    --dark: #17152f;
+    --background: #f5f6fb;
+    --white: #ffffff;
+    --text: #20213a;
+    --muted: #777777;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: var(--dark);
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span,
+.hero span {
+    color: #9d82ff;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: 1px solid #777;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: var(--primary-dark);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    padding: 35px 0;
+}
+
+.tag {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 15px 0;
+}
+
+.hero p:last-child,
+.muted {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.stat-card,
+.panel {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #20213a0d;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: var(--muted);
+}
+
+/* FORM PANEL */
+
+.panel {
+    margin: 25px 0;
+}
+
+.panel h2 {
+    margin-bottom: 10px;
+}
+
+form {
+    margin-top: 22px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #7656d81a;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 14px 22px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* COMPLAINT CARDS */
+
+.complaint {
+    border: 1px solid #eee;
+    border-radius: 9px;
+    padding: 17px;
+    margin-top: 15px;
+    background: white;
+}
+
+.complaint h3 {
+    margin-bottom: 9px;
+}
+
+.complaint p {
+    margin: 7px 0;
+    color: #666;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS LABELS */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eee;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.Pending {
+    background: #fff0c9;
+    color: #9a6900;
+}
+
+.status.Resolved {
+    background: #d9f7e5;
+    color: #187a42;
+}
+
+.status.In-Progress {
+    background: #e1e7ff;
+    color: #394ba5;
+}
+
+.admin-select {
+    max-width: 220px;
+    margin-top: 12px;
+}
+
+/* VISIBILITY */
+
+.hidden {
+    display: none;
+}
+
+.empty {
+    color: #888;
+    padding: 20px 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    nav button {
+        margin: 5px 3px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}

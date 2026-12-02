@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFix | Smart Campus Solutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Campus<span>Fix</span></div>
+    <nav>
+        <button onclick="showPage('student')">Student Portal</button>
+        <button onclick="startAdminLogin()">Admin Login</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- STUDENT PORTAL -->
+    <section id="studentPage">
+        <div class="hero">
+            <p class="tag">SMART CAMPUS MANAGEMENT</p>
+            <h1>Make Your Campus <span>Better.</span></h1>
+            <p>Report campus issues. Track progress. Create a better learning environment.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h2 id="totalCount">0</h2>
+                <p>Total Reports</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="pendingCount">0</h2>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="resolvedCount">0</h2>
+                <p>Resolved</p>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h2>Report a Campus Issue</h2>
+            <p class="muted">Tell us what needs attention.</p>
+
+            <form id="complaintForm">
+                <label>Student Name</label>
+                <input id="studentName" type="text"
+                    placeholder="Enter your name" required>
+
+                <label>Department</label>
+                <input id="department" type="text"
+                    placeholder="e.g. CSE / AI & ML" required>
+
+                <label>Issue Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option>Water Supply</option>
+                    <option>Electricity</option>
+                    <option>Cleanliness</option>
+                    <option>Classroom Maintenance</option>
+                    <option>Internet / Wi-Fi</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Issue Description</label>
+                <textarea id="description"
+                    placeholder="Describe the issue..."
+                    required></textarea>
+
+                <label>Priority</label>
+                <select id="priority" required>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                    <option value="High">High</option>
+                </select>
+
+                <button class="primary-btn" type="submit">
+                    Submit Complaint
+                </button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Recent Complaints</h2>
+            <div id="studentComplaints"></div>
+        </section>
+    </section>
+
+    <!-- ADMIN LOGIN -->
+    <section id="adminLoginPage" class="hidden">
+        <section class="panel">
+            <h2>Admin Authentication</h2>
+            <p class="muted">
+                Sign in securely using your CampusFix administrator account.
+            </p>
+
+            <button class="primary-btn" onclick="startAdminLogin()">
+                Sign in with Amazon Cognito
+            </button>
+        </section>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminPage" class="hidden">
+        <div class="hero">
+            <p class="tag">ADMINISTRATION</p>
+            <h1>Campus <span>Dashboard</span></h1>
+            <p>Monitor and manage campus complaints.</p>
+            <p id="adminUserEmail"></p>
+            <button onclick="adminLogout()">Logout</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h2 id="adminTotal">0</h2>
+                <p>Total Complaints</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="adminPending">0</h2>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="adminResolved">0</h2>
+                <p>Resolved</p>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h2>Manage Complaints</h2>
+            <div id="adminComplaints"></div>
+        </section>
+    </section>
+
+</main>
+
+<footer>
+    <p>CampusFix © 2026 | Building Better Campuses Together</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
