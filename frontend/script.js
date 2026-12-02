@@ -15,7 +15,7 @@ const COGNITO_DOMAIN =
     "https://ap-southeast-2dtes2imwb.auth.ap-southeast-2.amazoncognito.com";
 
 const CLIENT_ID = "5i1tdnhrauuup41lt37df5oack";
-const REDIRECT_URI = "http://localhost:5500/";
+const REDIRECT_URI = "https://rajekaruna4-cloud.github.io/CampusFix/";
 
 const COGNITO_SCOPES = "openid email phone";
 
